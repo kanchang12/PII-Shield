@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PII Shield Test Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .chat-interface {
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: #f9fafb;
+        }
+
+        .messages {
+            min-height: 200px;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 6px;
+        }
+
+        .message {
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            background: #e5e7eb;
+        }
+
+        .message.user {
+            background: #667eea;
+            color: white;
+            margin-left: 40px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: vertical;
+            margin-bottom: 10px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .test-examples {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 8px;
+        }
+
+        .test-examples h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .example {
+            padding: 12px;
+            margin-bottom: 10px;
+            background: white;
+            border-radius: 6px;
+            border-left: 3px solid #667eea;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .example:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .example-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #667eea;
+        }
+
+        .example-text {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .instructions {
+            background: #fef3c7;
+            border: 2px solid #fbbf24;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .instructions h3 {
+            color: #92400e;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .instructions p {
+            color: #78350f;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ PII Shield Test Page</h1>
+        <p class="subtitle">Test the extension by typing messages with PII below</p>
+
+        <div class="instructions">
+            <h3>How to Test:</h3>
+            <p>
+                1. Make sure the PII Shield extension is installed and enabled<br>
+                2. Type or paste text with PII (emails, names, phone numbers) in the textarea below<br>
+                3. Press "Send Message" or hit Enter<br>
+                4. Watch as PII is automatically detected and replaced with ######
+            </p>
+        </div>
+
+        <div class="chat-interface">
+            <div class="messages" id="messages">
+                <div class="message">Welcome! This is a test environment for PII Shield. Try typing a message with personal information below.</div>
+            </div>
+
+            <textarea id="messageInput" placeholder="Type your message here... Try including names, emails, or phone numbers to test the PII detection."></textarea>
+            <button onclick="sendMessage()">Send Message</button>
+        </div>
+
+        <div class="test-examples">
+            <h2>Click to Test These Examples:</h2>
+            
+            <div class="example" onclick="fillExample(this)">
+                <div class="example-title">Basic Email & Name</div>
+                <div class="example-text">Hi, I'm John Smith and my email is john.smith@company.com</div>
+            </div>
+
+            <div class="example" onclick="fillExample(this)">
+                <div class="example-title">Multiple Contact Info</div>
+                <div class="example-text">Contact me at sarah.jones@acmecorp.com or call 555-123-4567</div>
+            </div>
+
+            <div class="example" onclick="fillExample(this)">
+                <div class="example-title">Business Context</div>
+                <div class="example-text">We need to discuss the Q3 report. Please reach out to Michael Chen (michael.chen@techstart.io) or his assistant at +1-415-555-0123</div>
+            </div>
+
+            <div class="example" onclick="fillExample(this)">
+                <div class="example-title">Employee Information</div>
+                <div class="example-text">Employee ID: EMP-123456, Name: Jennifer Williams, Department: Engineering, Manager: robert.brown@company.com</div>
+            </div>
+
+            <div class="example" onclick="fillExample(this)">
+                <div class="example-title">Address & Contact</div>
+                <div class="example-text">Ship to: David Lee, 123 Main Street, San Francisco, CA 94102. Phone: (415) 555-7890</div>
+            </div>
+
+            <div class="example" onclick="fillExample(this)">
+                <div class="example-title">Complex Business Email</div>
+                <div class="example-text">Dear team, Please coordinate with Amanda Rodriguez (amanda.r@globaltech.com) and Tom Anderson (tanderson@corp.net) regarding the merger. Their direct lines are 555-234-5678 and 555-345-6789 respectively.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const messages = document.getElementById('messages');
+            const text = input.value.trim();
+
+            if (!text) return;
+
+            // Add message to chat
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message user';
+            messageDiv.textContent = text;
+            messages.appendChild(messageDiv);
+
+            // Clear input
+            input.value = '';
+
+            // Scroll to bottom
+            messages.scrollTop = messages.scrollHeight;
+
+            // Simulate response
+            setTimeout(() => {
+                const responseDiv = document.createElement('div');
+                responseDiv.className = 'message';
+                responseDiv.textContent = 'Message received! If PII Shield is active, any PII should have been masked before sending.';
+                messages.appendChild(responseDiv);
+                messages.scrollTop = messages.scrollHeight;
+            }, 500);
+        }
+
+        function fillExample(element) {
+            const text = element.querySelector('.example-text').textContent;
+            document.getElementById('messageInput').value = text;
+        }
+
+        // Allow Enter to send
+        document.getElementById('messageInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>
